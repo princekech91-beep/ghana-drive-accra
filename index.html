@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHANA DRIVE: ACCRA</title>
+<style>
+body {
+ margin:0;
+ background:#151515;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+}
+header {
+ padding:20px;
+ background:#b00000;
+}
+canvas {
+ width:100%;
+ height:65vh;
+ background:#555;
+ display:block;
+}
+button {
+ padding:15px 25px;
+ margin:10px;
+ border:0;
+ border-radius:10px;
+ font-size:18px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>GHANA DRIVE: ACCRA</h1>
+<p>Welcome to Ghana</p>
+</header>
+<canvas id="game"></canvas>
+<div>
+<button onclick="left()">◀</button>
+<button onclick="right()">▶</button>
+<button onclick="accelerate()">ACCELERATE</button>
+<button onclick="brake()">BRAKE</button>
+</div>
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+let car=0,speed=0;
+
+function draw(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight*.65;
+
+ ctx.fillStyle="#347c36";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle="#555";
+ ctx.fillRect(canvas.width*.2,0,canvas.width*.6,canvas.height);
+
+ ctx.strokeStyle="white";
+ ctx.setLineDash([35,25]);
+ ctx.lineWidth=5;
+ ctx.beginPath();
+ ctx.moveTo(canvas.width/2,0);
+ ctx.lineTo(canvas.width/2,canvas.height);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ ctx.fillStyle="#e00000";
+ ctx.fillRect(canvas.width/2-25+car,canvas.height-120,50,90);
+
+ ctx.fillStyle="white";
+ ctx.font="20px Arial";
+ ctx.fillText("ACCRA • GHANA",15,35);
+ ctx.fillText("Speed: "+speed,15,65);
+
+ requestAnimationFrame(draw);
+}
+
+function left(){car-=20;}
+function right(){car+=20;}
+function accelerate(){speed=Math.min(speed+10,180);}
+function brake(){speed=Math.max(speed-10,0);}
+
+draw();
+</script>
+</body>
+</html>
